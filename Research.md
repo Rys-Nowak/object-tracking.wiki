@@ -16,7 +16,7 @@ The initial P frames are given to the rule-base for initial labeling, marked as 
 #### 1. Spatio-color Granules:
 A granule $N(x_i)$ around a point $x_i$ in universe $U$ is represented as:
 ```math  
-$N(x_i) = \cup x_j \in U$.  
+N(x_i) = \cup x_j \in U  
 ```
 where $x_i$ and $x_j$ are binary connected over the condition $|color(x_j) − color(x_i)| < Thr$. 
 In other words, a region growing operation is performed around $x_i$ with threshold value $Thr$. $Thr$ is the color nearness threshold. That is, how much of a similar color will fall into a bin.  
@@ -27,17 +27,17 @@ In other words, a region growing operation is performed around $x_i$ with thresh
 If the current frame ($f_t$) is of size $M×N$ and its previous P frames ($f_{t−p} : p = 1, ... , P$) are considered, then
 the changed information between $f_t$ and $F_{t−p}$ (denoted as $\tau_{p}$) is computed according to:   
 ```math
-$\tau_p = |f_t − f_{t−p}| \space \forall p \in P$  
+\tau_p = |f_t − f_{t−p}| \space \forall p \in P  
 ```
 The matrix ($\tau_p$) is of size $M×N$ and there are P such matrices.
 The median of $\tau_p : p = 1, . . . , P (\tau_{med})$ is a matrix of size $M × N$ and is computed as:
 ```math
-$\tau_{med} = Median(\tau_1, . . . , \tau_P )$  
+\tau_{med} = Median(\tau_1, . . . , \tau_P )  
 ```
 \
 Let $x_i$ be the position of a pixel in the current ($t^{th}$) frame, then the 3-D granules around it are formed according to: 
 ```math 
-$N_{sp−tmp}(x_i) = \cup x_j \in U$  
+N_{sp−tmp}(x_i) = \cup x_j \in U  
 ```
 where $x_i$ and $x_j$ are binary connected over $|\tau(x_j) − \tau(x_i)| < Thr_t$ and $x_j \in f_p : p = t, . . . , t − P$.  
 **Note:** the value of P depends on the speed of the moving object(s) from frame-to-frame.
@@ -46,7 +46,7 @@ where $x_i$ and $x_j$ are binary connected over $|\tau(x_j) − \tau(x_i)| < Thr
 These granules are formed with the RGB-D values of the points present in each $N_{sp−tmp}$.  
 Let $c_i$ be the color value of a point in $N_{sp−tmp}$. Then the granule around it is defined as:  
 ```math
-$N_{clr}(c_i) = \{ c_j \in N_{sp-tmp}: \Delta (c_i, c_j) \le Thr_c \}$  
+N_{clr}(c_i) = \{ c_j \in N_{sp-tmp}: \Delta (c_i, c_j) \le Thr_c \}  
 ```
   
 The color and spatio-temporal granules, thus formed from initial P video frames, are used for rule-base generation and adaptation. This adaptive rule-base, formed over the granulated space, is used for tracking unknown input frames.
