@@ -50,3 +50,28 @@ N_{clr}(c_i) = \{ c_j \in N_{sp-tmp}: \Delta (c_i, c_j) \le Thr_c \}
 ```
   
 The color and spatio-temporal granules, thus formed from initial P video frames, are used for rule-base generation and adaptation. This adaptive rule-base, formed over the granulated space, is used for tracking unknown input frames.
+
+### Rough rule-base Creation
+Colour and Depth Granules formed from initial P video frames together with Spatio-Temporal Gra-
+nules serve as foundational elements for the creation of rule-base.
+
+![](https://github.com/Rys-Nowak/object-tracking/blob/main/Screenshot-20240523104813-344x388.png)
+
+This rule-base, serves
+as classificator for all spatio-colour granules ℵx generated over current frame and consists of four attri-
+butes for each feature:
+ * Belongs (Be): All of $\aleph_x$ pixels values (either coordinates, colour or depth) are encapsulated in
+corresponding granule $\aleph_{sp−tmp x}$, $\aleph_{RGB x}$, $\aleph_{D x}$.
+ * Does Not Belong (NB): None of the pixels belong to rule-base granules.
+ * Partially Belongs PB: Some of the pixels belong to the rule-base granules.
+ * Contained In (CC): All of the rule-base granule pixels belong to $\aleph_x$.
+
+Decision:
+ * O - $\aleph_x$ represents an object
+ * B - $\aleph_x$ represents the background
+
+### Generation of Granular Flow Graph
+...
+
+### Object tracking
+...
